@@ -1,0 +1,49 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- PRODUCT INFO -->
+    <div class="card p-4 mb-4">
+
+        <h2>{{ product.name }}</h2>
+
+        <p>{{ product.description }}</p>
+
+        <h5>Price: ${{ product.price }}</h5>
+
+    </div>
+
+
+    <!-- REVIEWS -->
+    <h4>Reviews</h4>
+
+    <div class="mb-3">
+
+        {% for review in reviews %}
+
+        <div class="border p-2 mb-2">
+
+            <strong>Rating:</strong> {{ review.rating }} ⭐ <br>
+            <p>{{ review.comment }}</p>
+
+        </div>
+
+        {% empty %}
+
+        <p>No reviews yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- ADD REVIEW BUTTON -->
+    <a href="{% url 'add_review' product.id %}" class="btn btn-success">
+        Add Review
+    </a>
+
+</div>
+
+{% endblock %}

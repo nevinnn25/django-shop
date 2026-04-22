@@ -1,0 +1,37 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">Categories</h2>
+
+    <div class="row">
+
+        {% for category in categories %}
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card p-3 text-center">
+
+                <h5>{{ category.name }}</h5>
+
+                <a href="{% url 'category_products' category.id %}" class="btn btn-outline-primary mt-2">
+                    View Products
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p class="text-center">No categories found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

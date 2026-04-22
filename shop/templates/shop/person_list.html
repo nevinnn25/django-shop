@@ -1,0 +1,19 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2>Person List</h2>
+
+    <ul class="list-group">
+        {% for person in persons %}
+            <li class="list-group-item">
+                {{ person.fullname }}
+            </li>
+        {% empty %}
+            <li class="list-group-item">No persons found</li>
+        {% endfor %}
+    </ul>
+
+</div>
+{% endblock %}
